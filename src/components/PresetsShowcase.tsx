@@ -588,42 +588,44 @@ export const PresetsShowcase: React.FC<PresetsShowcaseProps> = ({
                             }}
                             className="block w-full text-left focus-visible:outline-2 focus-visible:outline-blue-600"
                           >
-                            {/* Compact Split Before / After Photo Preview */}
+                            {/* Compact Photo Preview (exact Airtable image; split Before/After when two images exist) */}
                             <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
                               <SeoPicture
                                 src={item.afterImage}
                                 alt={buildPresetAltText(item, 'after')}
                                 sizes="(max-width: 640px) 76vw, (max-width: 768px) 46vw, 350px"
                                 loading="lazy"
-                                style={item.afterFilter ? { filter: item.afterFilter } : undefined}
                                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                               />
-                              <div
-                                aria-hidden="true"
-                                style={{ clipPath: 'inset(0 50% 0 0)' }}
-                                className="absolute inset-0 overflow-hidden"
-                              >
-                                <SeoPicture
-                                  src={item.beforeImage}
-                                  alt={buildPresetAltText(item, 'before')}
-                                  ariaHidden
-                                  sizes="(max-width: 640px) 76vw, (max-width: 768px) 46vw, 350px"
-                                  loading="lazy"
-                                  style={item.beforeFilter ? { filter: item.beforeFilter } : undefined}
-                                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                                />
-                              </div>
+                              {item.beforeImage && item.beforeImage !== item.afterImage && (
+                                <>
+                                  <div
+                                    aria-hidden="true"
+                                    style={{ clipPath: 'inset(0 50% 0 0)' }}
+                                    className="absolute inset-0 overflow-hidden"
+                                  >
+                                    <SeoPicture
+                                      src={item.beforeImage}
+                                      alt={buildPresetAltText(item, 'before')}
+                                      ariaHidden
+                                      sizes="(max-width: 640px) 76vw, (max-width: 768px) 46vw, 350px"
+                                      loading="lazy"
+                                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                    />
+                                  </div>
 
-                              <div
-                                aria-hidden="true"
-                                className="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 bg-white/95 shadow-xs"
-                              />
-                              <div className="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-slate-950/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
-                                Before
-                              </div>
-                              <div className="pointer-events-none absolute top-2.5 right-2.5 rounded-md bg-gradient-to-r from-blue-600/90 to-emerald-500/90 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
-                                After
-                              </div>
+                                  <div
+                                    aria-hidden="true"
+                                    className="absolute inset-y-0 left-1/2 w-[1.5px] -translate-x-1/2 bg-white/95 shadow-xs"
+                                  />
+                                  <div className="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-slate-950/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                                    Before
+                                  </div>
+                                  <div className="pointer-events-none absolute top-2.5 right-2.5 rounded-md bg-gradient-to-r from-blue-600/90 to-emerald-500/90 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md">
+                                    After
+                                  </div>
+                                </>
+                              )}
                             </div>
 
                             {/* Compact Card Body: Post ID, Title & Description */}

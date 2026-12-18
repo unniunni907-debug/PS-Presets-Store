@@ -4,7 +4,12 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { BeforeAfterShowcase } from './components/BeforeAfterShowcase';
 import { PresetsShowcase } from './components/PresetsShowcase';
-import { PRESET_GRID_ITEMS, PresetGridItem, fetchPresetsOnce } from './data/presetsData';
+import {
+  PRESET_GRID_ITEMS,
+  PresetGridItem,
+  fetchPresetsOnce,
+  getInitialClientPresets,
+} from './data/presetsData';
 
 const WorkflowAndFeatures = lazy(() =>
   import('./components/WorkflowAndFeatures').then((m) => ({ default: m.WorkflowAndFeatures }))
@@ -88,11 +93,13 @@ function parseInitialRouteState(presets: PresetGridItem[]) {
 }
 
 export default function App() {
-  const [presets, setPresets] = useState<PresetGridItem[]>(PRESET_GRID_ITEMS);
-  const [loadingPresets, setLoadingPresets] = useState(true);
+  const [presets, setPresets] = useState<PresetGridItem[]>(() => getInitialClientPresets());
+  const [loadingPresets, setLoadingPresets] = useState(
+    () => getInitialClientPresets() === PRESET_GRID_ITEMS
+  );
   const [fetchError, setFetchError] = useState<string | null>(null);
 
-  const initial = parseInitialRouteState(PRESET_GRID_ITEMS);
+  const initial = useMemo(() => parseInitialRouteState(presets), []);
   const [tierFilter, setTierFilter] = useState<'All' | 'Free' | 'Pro'>(initial.tier);
   const [categorySlug, setCategorySlug] = useState<string | null>(initial.categorySlug);
   const [searchQuery, setSearchQuery] = useState(initial.search);

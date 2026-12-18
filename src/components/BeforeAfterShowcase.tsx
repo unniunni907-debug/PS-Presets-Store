@@ -7,9 +7,18 @@ import {
   PRESET_GRID_ITEMS,
   PresetGridItem,
   fetchPresetsOnce,
+  getInitialClientPresets,
   shareOrCopyPresetLink,
 } from '../data/presetsData';
 import { buildPresetAltText, getPresetSlug } from '../../lib/seoConfig';
+
+function pickFeaturedShowcasePresets(items: PresetGridItem[]): PresetGridItem[] {
+  const paired = items.filter(
+    (item) => item.beforeImage && item.afterImage && item.beforeImage !== item.afterImage
+  );
+  const pool = paired.length >= 3 ? paired : items;
+  return shufflePresetsForReload(pool).slice(0, 3);
+}
 
 function shufflePresetsForReload(items: PresetGridItem[]): PresetGridItem[] {
   if (items.length <= 1) return [...items];
@@ -39,7 +48,7 @@ function shufflePresetsForReload(items: PresetGridItem[]): PresetGridItem[] {
 
 export const BeforeAfterShowcase: React.FC = () => {
   const [tabPresets, setTabPresets] = useState<PresetGridItem[]>(() =>
-    shufflePresetsForReload(PRESET_GRID_ITEMS).slice(0, 3)
+    pickFeaturedShowcasePresets(getInitialClientPresets())
   );
   const [activeTabId, setActiveTabId] = useState<string>(() => tabPresets[0]?.id ?? '');
   const [sliderPos, setSliderPos] = useState(52);
@@ -66,12 +75,12 @@ export const BeforeAfterShowcase: React.FC = () => {
         }
         // When live Airtable records arrive, rotate & showcase them directly
         if (data.source === 'airtable') {
-          const rotated = shufflePresetsForReload(data.presets).slice(0, 3);
+          const rotated = pickFeaturedShowcasePresets(data.presets);
           setTabPresets(rotated);
           setActiveTabId(rotated[0]?.id ?? '');
         }
       } catch {
-        // Keep shuffled catalog presets on transient network errors
+        // Keep hydrated catalog presets on transient network errors
       }
     };
 
@@ -284,7 +293,7 @@ export const BeforeAfterShowcase: React.FC = () => {
               style={{ aspectRatio: String(imageAspect) }}
               className="group relative max-h-[620px] w-full select-none overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-lg shadow-slate-900/5 touch-none cursor-ew-resize focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
-              {/* After (Full Edited Photo Base Layer) */}
+              {/* After (Full Edited Photo Base Layer - untouched Airtable colors) */}
               <SeoPicture
                 src={activePreset.afterImage}
                 alt={buildPresetAltText(activePreset, 'after')}
@@ -294,12 +303,7 @@ export const BeforeAfterShowcase: React.FC = () => {
                 decoding="async"
                 draggable={false}
                 onLoad={handleImageLoad}
-                style={{
-                  filter: activePreset.afterFilter
-                    ? activePreset.afterFilter
-                    : 'contrast(1.03) saturate(1.03)',
-                  transform: 'translateZ(0)',
-                }}
+                style={{ transform: 'translateZ(0)' }}
                 className="pointer-events-none h-full w-full object-cover"
               />
 
@@ -322,10 +326,7 @@ export const BeforeAfterShowcase: React.FC = () => {
                   fetchPriority="auto"
                   decoding="async"
                   draggable={false}
-                  style={{
-                    filter: activePreset.beforeFilter ?? undefined,
-                    transform: 'translateZ(0)',
-                  }}
+                  style={{ transform: 'translateZ(0)' }}
                   className="pointer-events-none h-full w-full object-cover"
                 />
               </div>

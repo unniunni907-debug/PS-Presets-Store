@@ -14,87 +14,87 @@ export interface PresetRecord {
 
 export const FALLBACK_PRESETS: PresetRecord[] = [
   {
-    id: 'preset-756776',
+    id: 'recToKHHkJBRb0ixm',
     postId: '756776',
     title: 'Airy Peach',
     description:
-      'Light and airy portrait Lightroom preset with warm peach skin-tone safe highlights, pastel cream tones, and soft lifted shadows for Instagram and lifestyle creators.',
-    beforeImage: '/images/presets/airy-peach-portrait-lightroom-preset-1200w.webp',
-    afterImage: '/images/presets/airy-peach-portrait-lightroom-preset-1200w.webp',
-    beforeFilter: 'saturate(0.58) contrast(0.84) brightness(0.94)',
-    afterFilter: 'saturate(1.16) contrast(1.06) brightness(1.06) sepia(0.08)',
-    category: 'Portrait',
+      'Soft, bright, and dreamy tones with natural skin glow and clean pastel highlights.',
+    beforeImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1796041979/ps%20Preset%20image/ws7mt6yn1pt6pss2g9er.webp',
+    afterImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1796041974/ps%20Preset%20image/yhzrul0bspp8dlmzdhzb.webp',
+    category: 'DNG',
     tier: 'Free',
     formats: 'DNG & XMP',
   },
   {
-    id: 'preset-321091',
+    id: 'recExOLiQoOzqD8PC',
     postId: '321091',
     title: 'Enchanted Forest',
     description:
-      'Moody green and golden hour Lightroom preset crafted for wedding, pre-wedding couple, and woodland portraits with earthy tones and natural skin luminance.',
-    beforeImage: '/images/presets/enchanted-forest-moody-wedding-lightroom-preset-1200w.webp',
-    afterImage: '/images/presets/enchanted-forest-moody-wedding-lightroom-preset-1200w.webp',
-    beforeFilter: 'saturate(0.6) contrast(0.85) brightness(0.95)',
-    afterFilter: 'saturate(1.14) contrast(1.1) brightness(1.02) sepia(0.06)',
-    category: 'Moody',
+      'Rich dark shadows paired with warm skin tones and a soft, fairytale-like glow.',
+    beforeImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795951849/ps%20Preset%20image/valxtabwyjvokdfviyrk.webp',
+    afterImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795951837/ps%20Preset%20image/yfbyctzkmyhtkrnccuqd.webp',
+    category: 'DNG',
     tier: 'Free',
     formats: 'DNG & XMP',
   },
   {
-    id: 'preset-832341',
+    id: 'recKwLbPgfPyUbCnp',
     postId: '832341',
     title: 'Urban Terracotta',
     description:
-      'Cinematic teal and orange Lightroom preset with warm sunset highlights, street-style caramel warmth, and crisp urban contrast for mobile DNG and desktop XMP.',
-    beforeImage: '/images/presets/urban-terracotta-teal-and-orange-lightroom-preset-1200w.webp',
-    afterImage: '/images/presets/urban-terracotta-teal-and-orange-lightroom-preset-1200w.webp',
-    beforeFilter: 'saturate(0.56) contrast(0.84) brightness(0.95)',
-    afterFilter: 'saturate(1.24) contrast(1.12) brightness(1.02)',
-    category: 'Teal & Orange',
-    tier: 'Pro',
-    formats: 'DNG & XMP',
-  },
-  {
-    id: 'preset-485372',
-    postId: '485372',
-    title: 'Sage Glow',
-    description:
-      'Clean minimal aesthetic preset with bright whites, muted matcha sage greens, and soft editorial contrast tailored for architecture, interior, and flat lay edits.',
-    beforeImage: '/images/presets/sage-glow-light-and-airy-minimal-lightroom-preset-1200w.webp',
-    afterImage: '/images/presets/sage-glow-light-and-airy-minimal-lightroom-preset-1200w.webp',
-    beforeFilter: 'saturate(0.62) contrast(0.85) brightness(0.94)',
-    afterFilter: 'saturate(1.08) contrast(1.12) brightness(1.05)',
-    category: 'Minimal',
+      'Give your street and outdoor shots a clean, editorial look. Softens harsh daylight, balances muted olive-gray shadows with warm earthy browns, and keeps crisp whites intact.',
+    beforeImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795942845/ps%20Preset%20image/jhv823hdel0yi2zdqb8f.webp',
+    afterImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795942832/ps%20Preset%20image/axo3lzegqmo7wrkelc1q.webp',
+    category: 'DNG',
     tier: 'Free',
     formats: 'DNG & XMP',
   },
   {
-    id: 'preset-273548',
-    postId: '273548',
-    title: 'Soft Mocha',
+    id: 'recGRJAlOe8MAMSba',
+    postId: '485372',
+    title: 'Sage Glow',
     description:
-      'Rich cocoa and caramel matte Lightroom preset featuring velvety analog contrast and warm earthy depth for mountain travel, coffee lifestyle, and outdoor RAW photos.',
-    beforeImage: '/images/presets/soft-mocha-cinematic-travel-lightroom-preset-1200w.webp',
-    afterImage: '/images/presets/soft-mocha-cinematic-travel-lightroom-preset-1200w.webp',
-    beforeFilter: 'saturate(0.55) contrast(0.82) brightness(0.94)',
-    afterFilter: 'saturate(1.2) contrast(1.14) brightness(1.02)',
-    category: 'Cinematic',
-    tier: 'Pro',
+      'Soft muted greens, glowing highlights, and clean natural skin tones—perfect for outdoor and nature portraits.',
+    beforeImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795683158/ps%20Preset%20image/ebsh6vygkpvy9iegckgc.webp',
+    afterImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795683141/ps%20Preset%20image/psazrkqps6xfmzth6nkg.webp',
+    category: 'DNG',
+    tier: 'Free',
     formats: 'DNG & XMP',
   },
   {
-    id: 'preset-365921',
+    id: 'rec8WuDAvzlrfkBvw',
+    postId: '273548',
+    title: 'Soft Mocha',
+    description:
+      'Transform your photos with soft, desaturated earthy tones and a dreamy, foggy atmosphere. Perfect for moody outdoor portraits, nature shots, and vintage-style storytelling',
+    beforeImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795599639/ps%20Preset%20image/jpnzm1pv9elfdn0vugff.webp',
+    afterImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795599627/ps%20Preset%20image/oalob6rbzegykrmcudrl.webp',
+    category: 'DNG',
+    tier: 'Free',
+    formats: 'DNG & XMP',
+  },
+  {
+    id: 'recHrlQQYvEtxGdvm',
     postId: '365921',
     title: 'VSCO Film',
     description:
-      'Vintage 35mm analog film preset inspired by Kodak Portra and Fuji color profiles with faded highlights, retro twilight shadows, and classic street photography warmth.',
-    beforeImage: '/images/presets/vsco-film-vintage-35mm-urban-lightroom-preset-1200w.webp',
-    afterImage: '/images/presets/vsco-film-vintage-35mm-urban-lightroom-preset-1200w.webp',
-    beforeFilter: 'saturate(0.62) contrast(0.82) brightness(1.02)',
-    afterFilter: 'saturate(1.18) contrast(1.18) brightness(0.98)',
-    category: 'Vintage',
-    tier: 'Pro',
+      'Enhance your photos with PS Preset Store! Apply beautiful Lightroom presets to achieve stunning colors, professional looks, and a perfect finish. Easy to use and suitable for everyday photography.',
+    beforeImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795523853/ps%20Preset%20image/WhatsApp_Image_2026-11-24_at_3.37.03_PM_q3ek5h.jpg',
+    afterImage:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795523882/ps%20Preset%20image/WhatsApp_Image_2026-11-24_at_3.37.04_PM_ujbnfv.jpg',
+    category: 'DNG',
+    tier: 'Free',
     formats: 'DNG & XMP',
   },
 ];
@@ -159,6 +159,7 @@ function normalizeAirtableRecord(
     'Before_Image',
     'BeforeImage',
     'Before URL',
+    'Before Photo',
     'Raw Image',
   ]);
   const afterRaw = pickField(fields, [
@@ -167,7 +168,12 @@ function normalizeAirtableRecord(
     'After_Image',
     'AfterImage',
     'After URL',
+    'After Photo',
     'Edited Image',
+    'Image',
+    'Photo',
+    'Thumbnail',
+    'Cover',
   ]);
   const categoryRaw = pickField(fields, ['Category', 'Style', 'Tag']);
   const tierRaw = pickField(fields, ['Tier', 'Plan', 'Type', 'Access']);
@@ -197,12 +203,6 @@ function normalizeAirtableRecord(
       : 'Non-destructive Adobe Lightroom preset ready for mobile DNG and desktop XMP editing.',
     beforeImage: resolvedBefore,
     afterImage: resolvedAfter,
-    ...(resolvedBefore === resolvedAfter
-      ? {
-          beforeFilter: 'saturate(0.58) contrast(0.84) brightness(0.95)',
-          afterFilter: 'saturate(1.16) contrast(1.1) brightness(1.03)',
-        }
-      : {}),
     category: categoryRaw ? String(categoryRaw).trim() : 'Lightroom',
     tier,
     formats: formatsRaw ? String(formatsRaw).trim() : 'DNG & XMP',

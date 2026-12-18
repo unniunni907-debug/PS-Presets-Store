@@ -69,16 +69,17 @@ export const SHOWCASE_PRESETS: ShowcasePreset[] = [
     id: 'portrait-glow',
     tabLabel: 'Portrait Glow',
     presetName: 'Airy Peach Portrait',
-    category: 'Portrait',
+    category: 'DNG',
     tier: 'Free',
     format: 'DNG & XMP',
-    image: '/images/presets/airy-peach-portrait-lightroom-preset-1200w.webp',
+    image:
+      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1796041974/ps%20Preset%20image/yhzrul0bspp8dlmzdhzb.webp',
     imageAlt:
-      'Airy Peach light and airy portrait Adobe Lightroom DNG & XMP preset before and after photo edit — PS Presets Store',
-    beforeFilter: 'saturate(0.62) contrast(0.84) brightness(0.95) sepia(0.04)',
-    afterFilter: 'saturate(1.16) contrast(1.08) brightness(1.04) sepia(0.08)',
+      'Airy Peach Adobe Lightroom DNG & XMP preset before and after photo edit — PS Presets Store',
+    beforeFilter: 'none',
+    afterFilter: 'none',
     description:
-      'Lifts shadow detail gently while balancing natural skin tones and warm cream backdrop bokeh.',
+      'Soft, bright, and dreamy tones with natural skin glow and clean pastel highlights.',
     adjustments: {
       exposure: '+0.40',
       contrast: '+14',
@@ -91,16 +92,17 @@ export const SHOWCASE_PRESETS: ShowcasePreset[] = [
     id: 'cinematic-travel',
     tabLabel: 'Cinematic Travel',
     presetName: 'Soft Mocha Cinema',
-    category: 'Travel',
-    tier: 'Pro',
+    category: 'DNG',
+    tier: 'Free',
     format: 'DNG & XMP',
-    image: '/images/presets/soft-mocha-cinematic-travel-lightroom-preset-1200w.webp',
+    image:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795599627/ps%20Preset%20image/oalob6rbzegykrmcudrl.webp',
     imageAlt:
-      'Soft Mocha cinematic travel landscape Adobe Lightroom DNG & XMP preset before and after photo edit — PS Presets Store',
-    beforeFilter: 'saturate(0.55) contrast(0.82) brightness(0.94) hue-rotate(-6deg)',
-    afterFilter: 'saturate(1.22) contrast(1.14) brightness(1.02)',
+      'Soft Mocha Adobe Lightroom DNG & XMP preset before and after photo edit — PS Presets Store',
+    beforeFilter: 'none',
+    afterFilter: 'none',
     description:
-      'Deepens pine emerald shadows and amplifies golden horizon highlights for sweeping mountain landscape depth.',
+      'Soft, desaturated earthy tones and a dreamy, foggy atmosphere for outdoor portraits and nature shots.',
     adjustments: {
       exposure: '+0.25',
       contrast: '+24',
@@ -112,17 +114,18 @@ export const SHOWCASE_PRESETS: ShowcasePreset[] = [
   {
     id: 'moody-urban',
     tabLabel: 'Moody Urban',
-    presetName: 'VSCO Film Blue Hour',
-    category: 'Moody',
-    tier: 'Pro',
+    presetName: 'VSCO Film',
+    category: 'DNG',
+    tier: 'Free',
     format: 'DNG & XMP',
-    image: '/images/presets/vsco-film-vintage-35mm-urban-lightroom-preset-1200w.webp',
+    image:
+      'https://res.cloudinary.com/ub-editroom/image/upload/v1795523882/ps%20Preset%20image/WhatsApp_Image_2026-11-24_at_3.37.04_PM_ujbnfv.jpg',
     imageAlt:
-      'VSCO Film moody urban street Adobe Lightroom DNG & XMP preset before and after photo edit — PS Presets Store',
-    beforeFilter: 'saturate(0.64) contrast(0.82) brightness(1.02)',
-    afterFilter: 'saturate(1.18) contrast(1.18) brightness(0.98)',
+      'VSCO Film Adobe Lightroom DNG & XMP preset before and after photo edit — PS Presets Store',
+    beforeFilter: 'none',
+    afterFilter: 'none',
     description:
-      'Sculpts cobalt twilight skies against glowing amber storefront reflections without crushing street textures.',
+      'Stunning colors, balanced contrast, and filmic tones for everyday mobile and desktop photography.',
     adjustments: {
       exposure: '-0.15',
       contrast: '+28',
@@ -134,6 +137,16 @@ export const SHOWCASE_PRESETS: ShowcasePreset[] = [
 ];
 
 export const PRESET_GRID_ITEMS: PresetGridItem[] = FALLBACK_PRESETS;
+
+export function getInitialClientPresets(): PresetGridItem[] {
+  if (typeof window !== 'undefined') {
+    const hydrated = (window as Window & { __PS_PRESETS__?: unknown }).__PS_PRESETS__;
+    if (Array.isArray(hydrated) && hydrated.length > 0) {
+      return hydrated as PresetGridItem[];
+    }
+  }
+  return PRESET_GRID_ITEMS;
+}
 
 export const CREATOR_REVIEWS: CreatorReview[] = [
   {

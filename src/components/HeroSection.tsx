@@ -176,15 +176,15 @@ export const HeroSection: React.FC = () => {
               </div>
               <div className="mt-2 overflow-hidden rounded-xl">
                 <SeoPicture
-                  src="/images/presets/urban-terracotta-teal-and-orange-lightroom-preset-1200w.webp"
-                  alt="Urban Terracotta cinematic teal and orange Adobe Lightroom DNG & XMP preset preview — PS Presets Store"
+                  src="https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795942832/ps%20Preset%20image/axo3lzegqmo7wrkelc1q.webp"
+                  alt="Urban Terracotta Adobe Lightroom DNG & XMP preset preview — PS Presets Store"
                   sizes="192px"
                   loading="lazy"
                   className="h-24 w-full object-cover"
                 />
               </div>
               <div className="mt-2 font-display text-xs font-bold text-slate-900">
-                Cove Teal &amp; Orange
+                Urban Terracotta
               </div>
             </motion.div>
 

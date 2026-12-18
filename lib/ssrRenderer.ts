@@ -45,6 +45,10 @@ export function injectSeoIntoHtml(
   const geoTag = normalizedCountry
     ? `\n    <script>window.__PS_GEO__=${JSON.stringify({ country: normalizedCountry })};</script>`
     : '';
+  const presetsPayload = presets.length > 0 ? escapeJsonForScript(presets) : '';
+  const presetsHydrationTag = presetsPayload
+    ? `\n    <script>window.__PS_PRESETS__=${presetsPayload};</script>`
+    : '';
 
   const headTags = `    <title>${escapeHtml(seo.title)}</title>
     <meta name="description" content="${escapeHtml(seo.description)}" />
@@ -63,7 +67,7 @@ export function injectSeoIntoHtml(
     <meta name="twitter:description" content="${escapeHtml(seo.description)}" />
     <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
     <meta name="twitter:image:alt" content="${escapeHtml(seo.ogImageAlt)}" />
-    <script type="application/ld+json">${escapeJsonForScript(jsonLd)}</script>${geoTag}`;
+    <script type="application/ld+json">${escapeJsonForScript(jsonLd)}</script>${geoTag}${presetsHydrationTag}`;
 
   // Replace existing <title> ... <meta name="twitter:card" ... /> block cleanly
   let html = templateHtml.replace(

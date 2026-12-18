@@ -263,108 +263,119 @@ export const PresetPreviewModal: React.FC<PresetPreviewModalProps> = ({
           <X className="h-5 w-5" />
         </button>
 
-        {/* Interactive Draggable Before / After Comparison */}
-        <div
-          ref={sliderRef}
-          role="slider"
-          tabIndex={0}
-          aria-label={`Before and after comparison for ${preset.title}`}
-          aria-valuemin={4}
-          aria-valuemax={96}
-          aria-valuenow={Math.round(sliderPos)}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={() => setIsDragging(false)}
-          onPointerCancel={() => setIsDragging(false)}
-          onKeyDown={handleKeyDown}
-          className="relative h-72 w-full select-none overflow-hidden bg-slate-100 touch-none cursor-ew-resize sm:h-96 focus-visible:outline-2 focus-visible:outline-blue-600"
-        >
-          {/* After Image Base */}
-          <SeoPicture
-            src={preset.afterImage}
-            alt={buildPresetAltText(preset, 'after')}
-            sizes="(max-width: 768px) 100vw, 672px"
-            loading="eager"
-            draggable={false}
-            style={preset.afterFilter ? { filter: preset.afterFilter } : undefined}
-            className="h-full w-full object-cover"
-          />
-
-          {/* Before Image Clipped */}
+        {/* Exact Airtable Preview (Interactive Before/After Slider when two images exist) */}
+        {preset.beforeImage && preset.beforeImage !== preset.afterImage ? (
           <div
-            aria-hidden="true"
-            style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-            className="absolute inset-0 overflow-hidden"
+            ref={sliderRef}
+            role="slider"
+            tabIndex={0}
+            aria-label={`Before and after comparison for ${preset.title}`}
+            aria-valuemin={4}
+            aria-valuemax={96}
+            aria-valuenow={Math.round(sliderPos)}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={() => setIsDragging(false)}
+            onPointerCancel={() => setIsDragging(false)}
+            onKeyDown={handleKeyDown}
+            className="relative h-72 w-full select-none overflow-hidden bg-slate-100 touch-none cursor-ew-resize sm:h-96 focus-visible:outline-2 focus-visible:outline-blue-600"
           >
+            {/* After Image Base */}
             <SeoPicture
-              src={preset.beforeImage}
-              alt={buildPresetAltText(preset, 'before')}
-              ariaHidden
+              src={preset.afterImage}
+              alt={buildPresetAltText(preset, 'after')}
               sizes="(max-width: 768px) 100vw, 672px"
               loading="eager"
               draggable={false}
-              style={preset.beforeFilter ? { filter: preset.beforeFilter } : undefined}
+              className="h-full w-full object-cover"
+            />
+
+            {/* Before Image Clipped */}
+            <div
+              aria-hidden="true"
+              style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+              className="absolute inset-0 overflow-hidden"
+            >
+              <SeoPicture
+                src={preset.beforeImage}
+                alt={buildPresetAltText(preset, 'before')}
+                ariaHidden
+                sizes="(max-width: 768px) 100vw, 672px"
+                loading="eager"
+                draggable={false}
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            {/* Before / After Corner Labels */}
+            <div className="pointer-events-none absolute top-4 left-4 rounded-lg bg-slate-950/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+              Before
+            </div>
+            <div className="pointer-events-none absolute top-4 right-16 rounded-lg bg-gradient-to-r from-blue-600/90 to-emerald-500/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+              After
+            </div>
+
+            {/* Quick Jump Controls */}
+            <div
+              onPointerDown={(e) => e.stopPropagation()}
+              className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-1 rounded-xl bg-slate-950/75 p-1 backdrop-blur-md"
+            >
+              <button
+                type="button"
+                onClick={() => setSliderPos(94)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  sliderPos > 80 ? 'bg-white text-slate-950' : 'text-white/85 hover:text-white'
+                }`}
+              >
+                Before
+              </button>
+              <button
+                type="button"
+                onClick={() => setSliderPos(50)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  sliderPos >= 20 && sliderPos <= 80
+                    ? 'bg-white text-slate-950'
+                    : 'text-white/85 hover:text-white'
+                }`}
+              >
+                Split
+              </button>
+              <button
+                type="button"
+                onClick={() => setSliderPos(6)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  sliderPos < 20
+                    ? 'bg-gradient-to-r from-blue-600 to-emerald-500 text-white'
+                    : 'text-white/85 hover:text-white'
+                }`}
+              >
+                After
+              </button>
+            </div>
+
+            {/* Center Slider Handle */}
+            <div
+              style={{ left: `${sliderPos}%` }}
+              className="pointer-events-none absolute inset-y-0 -translate-x-1/2"
+            >
+              <div className="h-full w-0.5 bg-white shadow-[0_0_10px_rgba(15,23,42,0.4)]" />
+              <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white text-slate-900 shadow-lg">
+                <MoveHorizontal className="h-4 w-4 text-blue-600" />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="relative h-72 w-full overflow-hidden bg-slate-100 sm:h-96">
+            <SeoPicture
+              src={preset.afterImage}
+              alt={buildPresetAltText(preset, 'after')}
+              sizes="(max-width: 768px) 100vw, 672px"
+              loading="eager"
+              draggable={false}
               className="h-full w-full object-cover"
             />
           </div>
-
-          {/* Before / After Corner Labels */}
-          <div className="pointer-events-none absolute top-4 left-4 rounded-lg bg-slate-950/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
-            Before
-          </div>
-          <div className="pointer-events-none absolute top-4 right-16 rounded-lg bg-gradient-to-r from-blue-600/90 to-emerald-500/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
-            After
-          </div>
-
-          {/* Quick Jump Controls */}
-          <div
-            onPointerDown={(e) => e.stopPropagation()}
-            className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-1 rounded-xl bg-slate-950/75 p-1 backdrop-blur-md"
-          >
-            <button
-              type="button"
-              onClick={() => setSliderPos(94)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                sliderPos > 80 ? 'bg-white text-slate-950' : 'text-white/85 hover:text-white'
-              }`}
-            >
-              Before
-            </button>
-            <button
-              type="button"
-              onClick={() => setSliderPos(50)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                sliderPos >= 20 && sliderPos <= 80
-                  ? 'bg-white text-slate-950'
-                  : 'text-white/85 hover:text-white'
-              }`}
-            >
-              Split
-            </button>
-            <button
-              type="button"
-              onClick={() => setSliderPos(6)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                sliderPos < 20
-                  ? 'bg-gradient-to-r from-blue-600 to-emerald-500 text-white'
-                  : 'text-white/85 hover:text-white'
-              }`}
-            >
-              After
-            </button>
-          </div>
-
-          {/* Center Slider Handle */}
-          <div
-            style={{ left: `${sliderPos}%` }}
-            className="pointer-events-none absolute inset-y-0 -translate-x-1/2"
-          >
-            <div className="h-full w-0.5 bg-white shadow-[0_0_10px_rgba(15,23,42,0.4)]" />
-            <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white text-slate-900 shadow-lg">
-              <MoveHorizontal className="h-4 w-4 text-blue-600" />
-            </div>
-          </div>
-        </div>
+        )}
 
         {/* Post Name, Post ID & Description Below Comparison */}
         <div className="p-6 sm:p-7">

@@ -9,7 +9,7 @@ export const HERO_APP_WEBP =
 export const HERO_APP_FALLBACK =
   '/images/presets/ps-presets-store-android-app-lightroom-presets-600w.webp';
 export const DEFAULT_OG_IMAGE =
-  '/images/presets/urban-terracotta-teal-and-orange-lightroom-preset-1200w.webp';
+  'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795942832/ps%20Preset%20image/axo3lzegqmo7wrkelc1q.webp';
 
 export const KEYWORD_CLUSTERS = {
   coreAndFormats: [
