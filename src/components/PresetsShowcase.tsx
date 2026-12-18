@@ -180,7 +180,9 @@ export const PresetsShowcase: React.FC<PresetsShowcaseProps> = ({
       const step = firstCard.offsetWidth + CARD_GAP_PX;
       const idx = step > 0 ? Math.round(el.scrollLeft / step) : 0;
       const clampedIdx = Math.max(0, Math.min(idx, Math.max(0, displayPresets.length - 1)));
-      stepIndexRef.current = clampedIdx;
+      if (!animStateRef.current.active) {
+        stepIndexRef.current = clampedIdx;
+      }
       setActiveSlideIndex(clampedIdx);
     }
   }, [displayPresets.length]);
@@ -570,7 +572,7 @@ export const PresetsShowcase: React.FC<PresetsShowcaseProps> = ({
                       scrollSliderBy(-1);
                     }
                   }}
-                  className="-mx-4 flex gap-4 overflow-x-auto px-4 pt-2 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 focus:outline-none"
+                  className="relative -mx-4 flex gap-4 overflow-x-auto px-4 pt-2 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 focus:outline-none"
                 >
                   {displayPresets.map((item) => {
                     const presetHref = `/preset/${getPresetSlug(item)}`;
@@ -694,31 +696,52 @@ export const PresetsShowcase: React.FC<PresetsShowcaseProps> = ({
                   })}
                 </div>
 
-                {/* Slide Indicator Dots */}
-                {displayPresets.length > 1 && (
-                  <div
-                    className="mt-2 flex items-center justify-center gap-2"
-                    aria-label="Slide position indicators"
-                  >
-                    {displayPresets.map((item, idx) => {
-                      const isActive = idx === activeSlideIndex;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => scrollToSlide(idx)}
-                          aria-label={`Go to preset ${idx + 1}: ${item.title}`}
-                          aria-current={isActive ? 'true' : undefined}
-                          className={`h-2 rounded-full transition-all cursor-pointer ${
-                            isActive
-                              ? 'w-6 bg-blue-600'
-                              : 'w-2 bg-slate-300 hover:bg-slate-400'
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
-                )}
+                {/* Windowed Slide Indicator Dots + Position Counter */}
+                {displayPresets.length > 1 && (() => {
+                  const maxDots = 7;
+                  const total = displayPresets.length;
+                  const half = Math.floor(maxDots / 2);
+                  const start =
+                    total <= maxDots
+                      ? 0
+                      : Math.max(0, Math.min(total - maxDots, activeSlideIndex - half));
+                  const end = Math.min(total, start + maxDots);
+                  const visibleIndices = Array.from(
+                    { length: end - start },
+                    (_, i) => start + i
+                  );
+
+                  return (
+                    <div
+                      className="mt-2 flex items-center justify-center gap-3"
+                      aria-label="Slide position indicators"
+                    >
+                      <div className="flex items-center gap-1.5">
+                        {visibleIndices.map((idx) => {
+                          const item = displayPresets[idx];
+                          const isActive = idx === activeSlideIndex;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => scrollToSlide(idx)}
+                              aria-label={`Go to preset ${idx + 1}: ${item.title}`}
+                              aria-current={isActive ? 'true' : undefined}
+                              className={`h-2 rounded-full transition-all cursor-pointer ${
+                                isActive
+                                  ? 'w-6 bg-blue-600'
+                                  : 'w-2 bg-slate-300 hover:bg-slate-400'
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
+                        {activeSlideIndex + 1} / {total}
+                      </span>
+                    </div>
+                  );
+                })()}
               </div>
             )}
           </div>

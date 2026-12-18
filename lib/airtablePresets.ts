@@ -246,28 +246,43 @@ export async function fetchAirtablePresets(): Promise<AirtableFetchResult> {
     return inflightPresetsPromise;
   }
 
-  const endpoint = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(
-    tableName
-  )}?pageSize=100`;
-
   inflightPresetsPromise = (async () => {
     try {
-      const response = await fetch(endpoint, {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-        },
-      });
+      const allRecords: Array<{ id: string; fields?: Record<string, unknown> }> = [];
+      let offset: string | undefined;
+      let page = 0;
 
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(`Airtable responded with ${response.status}: ${text.slice(0, 180)}`);
-      }
+      do {
+        const params = new URLSearchParams({ pageSize: '100' });
+        if (offset) params.set('offset', offset);
+        const endpoint = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(
+          tableName
+        )}?${params.toString()}`;
 
-      const data = (await response.json()) as {
-        records?: Array<{ id: string; fields?: Record<string, unknown> }>;
-      };
+        const response = await fetch(endpoint, {
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+          },
+        });
 
-      const normalized = (data.records ?? [])
+        if (!response.ok) {
+          const text = await response.text();
+          throw new Error(`Airtable responded with ${response.status}: ${text.slice(0, 180)}`);
+        }
+
+        const data = (await response.json()) as {
+          records?: Array<{ id: string; fields?: Record<string, unknown> }>;
+          offset?: string;
+        };
+
+        if (Array.isArray(data.records)) {
+          allRecords.push(...data.records);
+        }
+        offset = data.offset;
+        page += 1;
+      } while (offset && page < 10);
+
+      const normalized = allRecords
         .map((rec, idx) => normalizeAirtableRecord(rec, idx))
         .filter((item): item is PresetRecord => item !== null);
 

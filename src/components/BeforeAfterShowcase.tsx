@@ -12,38 +12,60 @@ import {
 } from '../data/presetsData';
 import { buildPresetAltText, getPresetSlug } from '../../lib/seoConfig';
 
-function pickFeaturedShowcasePresets(items: PresetGridItem[]): PresetGridItem[] {
-  const paired = items.filter(
-    (item) => item.beforeImage && item.afterImage && item.beforeImage !== item.afterImage
-  );
-  const pool = paired.length >= 3 ? paired : items;
-  return shufflePresetsForReload(pool).slice(0, 3);
+const FACE_EXCLUDE_IDS = new Set(['58321']);
+const NON_FACE_RE =
+  /\b(rose|flower|floral|bloom|petals?|coffee|latte|food|dish|dessert|car|bike|automotive|building|interior|sky|cloud|moon|star|astro|animal|bird|bee|cat|dog)\b/i;
+const FACE_HINT_RE =
+  /\b(face|portrait|skin|selfie|model|girl|boy|woman|man|couple|wedding|bride|groom)\b/i;
+
+function isFaceBeforeAfterPreset(item: PresetGridItem): boolean {
+  if (!item.beforeImage || !item.afterImage || item.beforeImage === item.afterImage) {
+    return false;
+  }
+  if (FACE_EXCLUDE_IDS.has(item.postId.trim())) {
+    return false;
+  }
+  const text = `${item.title} ${item.description} ${item.category}`;
+  if (FACE_HINT_RE.test(text)) {
+    return true;
+  }
+  return !NON_FACE_RE.test(text);
 }
 
-function shufflePresetsForReload(items: PresetGridItem[]): PresetGridItem[] {
-  if (items.length <= 1) return [...items];
+let sessionLoadCursor: number | null = null;
 
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+function getPageLoadCursor(): number {
+  if (sessionLoadCursor !== null) {
+    return sessionLoadCursor;
   }
-
-  // Ensure the first showcased post changes from the previous page load
   try {
-    const lastPostId = sessionStorage.getItem('ps_showcase_last_post_id');
-    if (lastPostId && copy[0].postId === lastPostId && copy.length > 1) {
-      const swapIndex = copy.findIndex((item) => item.postId !== lastPostId);
-      if (swapIndex > 0) {
-        [copy[0], copy[swapIndex]] = [copy[swapIndex], copy[0]];
-      }
-    }
-    sessionStorage.setItem('ps_showcase_last_post_id', copy[0].postId);
+    const prev = Number.parseInt(localStorage.getItem('ps_showcase_face_cursor') ?? '-1', 10);
+    const next = Number.isFinite(prev) && prev >= 0 ? prev + 1 : 0;
+    localStorage.setItem('ps_showcase_face_cursor', String(next));
+    sessionLoadCursor = next;
+    return next;
   } catch {
-    // Ignore storage access restrictions
+    sessionLoadCursor = Math.floor(Math.random() * 7);
+    return sessionLoadCursor;
   }
+}
 
-  return copy;
+function pickFeaturedShowcasePresets(items: PresetGridItem[]): PresetGridItem[] {
+  const facePaired = items.filter(isFaceBeforeAfterPreset);
+  const fallbackPaired = items.filter(
+    (item) => item.beforeImage && item.afterImage && item.beforeImage !== item.afterImage
+  );
+  const pool =
+    facePaired.length > 0 ? facePaired : fallbackPaired.length > 0 ? fallbackPaired : items;
+  if (pool.length <= 1) return pool;
+
+  const startIdx = getPageLoadCursor() % pool.length;
+  const rotated: PresetGridItem[] = [];
+  const count = Math.min(3, pool.length);
+  for (let i = 0; i < count; i += 1) {
+    rotated.push(pool[(startIdx + i) % pool.length]);
+  }
+  return rotated;
 }
 
 export const BeforeAfterShowcase: React.FC = () => {
@@ -304,7 +326,7 @@ export const BeforeAfterShowcase: React.FC = () => {
                 draggable={false}
                 onLoad={handleImageLoad}
                 style={{ transform: 'translateZ(0)' }}
-                className="pointer-events-none h-full w-full object-cover"
+                className="pointer-events-none h-full w-full object-cover object-[50%_20%]"
               />
 
               {/* Before (Ungraded Layer clipped cleanly from right) */}
@@ -327,7 +349,7 @@ export const BeforeAfterShowcase: React.FC = () => {
                   decoding="async"
                   draggable={false}
                   style={{ transform: 'translateZ(0)' }}
-                  className="pointer-events-none h-full w-full object-cover"
+                  className="pointer-events-none h-full w-full object-cover object-[50%_20%]"
                 />
               </div>
 
