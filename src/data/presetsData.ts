@@ -243,7 +243,16 @@ export function fetchPresetsOnce(): Promise<PresetsApiResponse> {
     return inflightClientPresets;
   }
   inflightClientPresets = fetch('/api/presets')
-    .then((res) => res.json() as Promise<PresetsApiResponse>)
+    .then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = (await res.json()) as PresetsApiResponse;
+      if (!Array.isArray(data.presets) || data.presets.length === 0) {
+        return { source: 'catalog', presets: PRESET_GRID_ITEMS } as PresetsApiResponse;
+      }
+      return data;
+    })
     .catch(() => {
       inflightClientPresets = null;
       return { source: 'catalog', presets: PRESET_GRID_ITEMS } as PresetsApiResponse;

@@ -1,3 +1,5 @@
+import { SYNCED_AIRTABLE_CATALOG } from './airtableCatalogData.ts';
+
 export interface PresetRecord {
   id: string;
   postId: string;
@@ -12,92 +14,7 @@ export interface PresetRecord {
   formats: string;
 }
 
-export const FALLBACK_PRESETS: PresetRecord[] = [
-  {
-    id: 'recToKHHkJBRb0ixm',
-    postId: '756776',
-    title: 'Airy Peach',
-    description:
-      'Soft, bright, and dreamy tones with natural skin glow and clean pastel highlights.',
-    beforeImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1796041979/ps%20Preset%20image/ws7mt6yn1pt6pss2g9er.webp',
-    afterImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1796041974/ps%20Preset%20image/yhzrul0bspp8dlmzdhzb.webp',
-    category: 'DNG',
-    tier: 'Free',
-    formats: 'DNG & XMP',
-  },
-  {
-    id: 'recExOLiQoOzqD8PC',
-    postId: '321091',
-    title: 'Enchanted Forest',
-    description:
-      'Rich dark shadows paired with warm skin tones and a soft, fairytale-like glow.',
-    beforeImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795951849/ps%20Preset%20image/valxtabwyjvokdfviyrk.webp',
-    afterImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795951837/ps%20Preset%20image/yfbyctzkmyhtkrnccuqd.webp',
-    category: 'DNG',
-    tier: 'Free',
-    formats: 'DNG & XMP',
-  },
-  {
-    id: 'recKwLbPgfPyUbCnp',
-    postId: '832341',
-    title: 'Urban Terracotta',
-    description:
-      'Give your street and outdoor shots a clean, editorial look. Softens harsh daylight, balances muted olive-gray shadows with warm earthy browns, and keeps crisp whites intact.',
-    beforeImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795942845/ps%20Preset%20image/jhv823hdel0yi2zdqb8f.webp',
-    afterImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/q_auto,f_auto/v1795942832/ps%20Preset%20image/axo3lzegqmo7wrkelc1q.webp',
-    category: 'DNG',
-    tier: 'Free',
-    formats: 'DNG & XMP',
-  },
-  {
-    id: 'recGRJAlOe8MAMSba',
-    postId: '485372',
-    title: 'Sage Glow',
-    description:
-      'Soft muted greens, glowing highlights, and clean natural skin tones—perfect for outdoor and nature portraits.',
-    beforeImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/v1795683158/ps%20Preset%20image/ebsh6vygkpvy9iegckgc.webp',
-    afterImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/v1795683141/ps%20Preset%20image/psazrkqps6xfmzth6nkg.webp',
-    category: 'DNG',
-    tier: 'Free',
-    formats: 'DNG & XMP',
-  },
-  {
-    id: 'rec8WuDAvzlrfkBvw',
-    postId: '273548',
-    title: 'Soft Mocha',
-    description:
-      'Transform your photos with soft, desaturated earthy tones and a dreamy, foggy atmosphere. Perfect for moody outdoor portraits, nature shots, and vintage-style storytelling',
-    beforeImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/v1795599639/ps%20Preset%20image/jpnzm1pv9elfdn0vugff.webp',
-    afterImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/v1795599627/ps%20Preset%20image/oalob6rbzegykrmcudrl.webp',
-    category: 'DNG',
-    tier: 'Free',
-    formats: 'DNG & XMP',
-  },
-  {
-    id: 'recHrlQQYvEtxGdvm',
-    postId: '365921',
-    title: 'VSCO Film',
-    description:
-      'Enhance your photos with PS Preset Store! Apply beautiful Lightroom presets to achieve stunning colors, professional looks, and a perfect finish. Easy to use and suitable for everyday photography.',
-    beforeImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/v1795523853/ps%20Preset%20image/WhatsApp_Image_2026-11-24_at_3.37.03_PM_q3ek5h.jpg',
-    afterImage:
-      'https://res.cloudinary.com/ub-editroom/image/upload/v1795523882/ps%20Preset%20image/WhatsApp_Image_2026-11-24_at_3.37.04_PM_ujbnfv.jpg',
-    category: 'DNG',
-    tier: 'Free',
-    formats: 'DNG & XMP',
-  },
-];
+export const FALLBACK_PRESETS: PresetRecord[] = SYNCED_AIRTABLE_CATALOG;
 
 function sanitizeImageUrl(raw: unknown): string {
   if (typeof raw === 'string') {
@@ -263,6 +180,9 @@ export async function fetchAirtablePresets(): Promise<AirtableFetchResult> {
           headers: {
             Authorization: `Bearer ${apiKey}`,
           },
+          signal: typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+            ? AbortSignal.timeout(10_000)
+            : undefined,
         });
 
         if (!response.ok) {
@@ -280,7 +200,7 @@ export async function fetchAirtablePresets(): Promise<AirtableFetchResult> {
         }
         offset = data.offset;
         page += 1;
-      } while (offset && page < 10);
+      } while (offset && page < 50);
 
       const normalized = allRecords
         .map((rec, idx) => normalizeAirtableRecord(rec, idx))

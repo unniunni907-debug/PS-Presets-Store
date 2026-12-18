@@ -254,9 +254,14 @@ export default function App() {
       .then((data) => {
         if (!active) return;
         if (Array.isArray(data.presets) && data.presets.length > 0) {
-          setPresets(data.presets);
-          syncClientSeoHead(data.presets);
+          const shouldApply =
+            data.source === 'airtable' || data.presets.length >= presets.length;
+          if (shouldApply) {
+            setPresets(data.presets);
+            syncClientSeoHead(data.presets);
+          }
 
+          const resolvedPresets = shouldApply ? data.presets : presets;
           const pathname = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
           const params = new URLSearchParams(window.location.search);
           const targetPost = params.get('post')?.trim();
@@ -265,13 +270,13 @@ export default function App() {
             : targetPost || '';
 
           if (slugMatch) {
-            const matched = findPresetBySlugOrPost(data.presets, slugMatch);
+            const matched = findPresetBySlugOrPost(resolvedPresets, slugMatch);
             if (matched) {
               setSelectedPreset(matched);
             }
           }
         }
-        setFetchError(data.error ?? null);
+        setFetchError(data.source === 'airtable' ? null : (data.error ?? null));
       })
       .catch(() => {
         if (!active) return;
