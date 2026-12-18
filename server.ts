@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FALLBACK_PRESETS, fetchAirtablePresets } from './lib/airtablePresets.ts';
@@ -42,6 +43,7 @@ async function getSafePresets() {
 
 async function startServer() {
   const app = express();
+  const httpServer = http.createServer(app);
   const port = Number(process.env.PORT || 3000);
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const isProd = process.env.NODE_ENV === 'production';
@@ -104,7 +106,10 @@ async function startServer() {
   } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: { server: httpServer },
+      },
       appType: 'custom',
     });
     app.use(vite.middlewares);
@@ -132,7 +137,7 @@ async function startServer() {
     });
   }
 
-  app.listen(port, '0.0.0.0', () => {
+  httpServer.listen(port, '0.0.0.0', () => {
     console.log(`Server running on http://0.0.0.0:${port}`);
   });
 }
