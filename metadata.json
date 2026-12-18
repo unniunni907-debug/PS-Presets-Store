@@ -1,0 +1,6 @@
+{
+  "name": "PS Presets Store",
+  "description": "Free and Pro Adobe Lightroom Presets in DNG & XMP formats for mobile and desktop creators, exclusively on Google Play Store.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

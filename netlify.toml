@@ -1,0 +1,190 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = true
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["dist/index.html"]
+
+[[edge_functions]]
+  path = "/*"
+  function = "geo"
+
+# -----------------------------------------------------------------------------
+# Redirects & Routing Order (Sitemaps, Robots, 301 Legacy Slugs, API, SSR/SPA)
+# -----------------------------------------------------------------------------
+[[redirects]]
+  from = "/robots.txt"
+  to = "/.netlify/functions/robots"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/image-sitemap.xml"
+  to = "/.netlify/functions/image-sitemap"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/presets"
+  to = "/.netlify/functions/presets"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# Legacy / short URL 301 redirects (placed before catch-all fallback)
+[[redirects]]
+  from = "/presets/airy-peach"
+  to = "/preset/airy-peach-portrait-dng-xmp-preset-756776"
+  status = 301
+
+[[redirects]]
+  from = "/presets/enchanted-forest"
+  to = "/preset/enchanted-forest-moody-dng-xmp-preset-321091"
+  status = 301
+
+[[redirects]]
+  from = "/presets/urban-terracotta"
+  to = "/preset/urban-terracotta-teal-and-orange-dng-xmp-preset-832341"
+  status = 301
+
+[[redirects]]
+  from = "/presets/sage-glow"
+  to = "/preset/sage-glow-minimal-dng-xmp-preset-485372"
+  status = 301
+
+[[redirects]]
+  from = "/presets/soft-mocha"
+  to = "/preset/soft-mocha-cinematic-dng-xmp-preset-273548"
+  status = 301
+
+[[redirects]]
+  from = "/presets/vsco-film"
+  to = "/preset/vsco-film-vintage-dng-xmp-preset-365921"
+  status = 301
+
+[[redirects]]
+  from = "/catalog"
+  to = "/presets"
+  status = 301
+
+[[redirects]]
+  from = "/browse"
+  to = "/presets"
+  status = 301
+
+# Dynamic SSR for newly added Airtable preset slugs or category routes not yet prerendered
+[[redirects]]
+  from = "/preset/*"
+  to = "/.netlify/functions/ssr-page"
+  status = 200
+
+[[redirects]]
+  from = "/categories/*"
+  to = "/.netlify/functions/ssr-page"
+  status = 200
+
+# General SSR / SPA fallback (does not override prerendered dist/*.html or static assets)
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/ssr-page"
+  status = 200
+
+# -----------------------------------------------------------------------------
+# Explicit Content-Type, Cache-Control & Crawler-Safe Security Headers
+# -----------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=300, stale-while-revalidate=3600"
+
+[[headers]]
+  for = "/image-sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    Cache-Control = "public, max-age=300, stale-while-revalidate=3600"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.avif"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

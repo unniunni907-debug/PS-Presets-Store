@@ -1,0 +1,13 @@
+# Canonical host normalization (uncomment and replace with your custom Netlify domain when connected):
+# http://pspresetsstore.com/*       https://pspresetsstore.com/:splat  301!
+# https://www.pspresetsstore.com/*  https://pspresetsstore.com/:splat  301!
+
+# Legacy / short preset URL 301 redirects -> keyword-rich SEO preset slugs
+/presets/airy-peach            /preset/airy-peach-portrait-dng-xmp-preset-756776                301
+/presets/enchanted-forest      /preset/enchanted-forest-moody-dng-xmp-preset-321091           301
+/presets/urban-terracotta      /preset/urban-terracotta-teal-and-orange-dng-xmp-preset-832341 301
+/presets/sage-glow             /preset/sage-glow-minimal-dng-xmp-preset-485372                301
+/presets/soft-mocha            /preset/soft-mocha-cinematic-dng-xmp-preset-273548             301
+/presets/vsco-film             /preset/vsco-film-vintage-dng-xmp-preset-365921                301
+/catalog                       /presets                                                       301
+/browse                        /presets                                                       301
